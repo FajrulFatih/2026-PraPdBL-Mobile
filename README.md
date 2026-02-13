@@ -1,17 +1,35 @@
-# prapdbl_mobile
+# PraPdBL Mobile
 
-A new Flutter project.
+## Description
+Mobile application for Project PraPdBL built with Flutter. Provides a portable interface for accessing core features.
 
-## Getting Started
+## Features
+- Mobile UI for bookings, rooms, and user access.
+- API communication via HTTP.
+- Cross-platform support (Android, iOS).
 
-This project is a starting point for a Flutter application.
+## Tech Stack
+- Flutter
+- Dart
+- HTTP package
 
-A few resources to get you started if this is your first Flutter project:
+## Installation
+1. Install Flutter SDK (>= 3.11).
+2. Fetch dependencies:
+	 - `flutter pub get`
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Usage
+- Run on a connected device or emulator:
+	- `flutter run`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Environment Variables
+No required `.env` by default. If you need runtime config, use `--dart-define`.
+
+Example:
+- `flutter run --dart-define=API_BASE_URL=http://localhost:5000`
+
+## Contributing (optional)
+See the contribution guide in `../PraPdBL-Docs/CONTRIBUTING.md`.
+
+## License
+TBD.
