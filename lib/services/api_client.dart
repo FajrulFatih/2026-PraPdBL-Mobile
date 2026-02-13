@@ -23,6 +23,22 @@ class ApiClient {
     return _parseJson(response);
   }
 
+  Future<Map<String, dynamic>> putJson(String path, Map<String, dynamic> body) async {
+    final response = await _httpClient.put(
+      _buildUri(path),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(body),
+    );
+    return _parseJson(response);
+  }
+
+  Future<void> delete(String path) async {
+    final response = await _httpClient.delete(_buildUri(path));
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw HttpException(response.statusCode, response.body);
+    }
+  }
+
   Uri _buildUri(String path) {
     final normalizedPath = path.startsWith('/') ? path : '/$path';
     return Uri.parse('${AppConfig.apiBaseUrl}$normalizedPath');
